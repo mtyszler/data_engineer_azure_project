@@ -1,0 +1,51 @@
+{
+    "name": "df_agency_master",
+    "properties": {
+        "type": "MappingDataFlow",
+        "typeProperties": {
+            "sources": [
+                {
+                    "dataset": {
+                        "referenceName": "AgencyMaster",
+                        "type": "DatasetReference"
+                    },
+                    "name": "CSVdata"
+                }
+            ],
+            "sinks": [
+                {
+                    "dataset": {
+                        "referenceName": "dbo_NYC_Payroll_AGENCY_MD",
+                        "type": "DatasetReference"
+                    },
+                    "name": "SaveIntoSqlDb"
+                }
+            ],
+            "transformations": [],
+            "scriptLines": [
+                "source(output(",
+                "          AgencyID as string,",
+                "          AgencyName as string",
+                "     ),",
+                "     allowSchemaDrift: true,",
+                "     validateSchema: false,",
+                "     ignoreNoFilesFound: false) ~> CSVdata",
+                "CSVdata sink(allowSchemaDrift: true,",
+                "     validateSchema: true,",
+                "     input(",
+                "          AgencyID as string,",
+                "          AgencyName as string",
+                "     ),",
+                "     deletable:false,",
+                "     insertable:true,",
+                "     updateable:false,",
+                "     upsertable:false,",
+                "     truncate:true,",
+                "     format: 'table',",
+                "     skipDuplicateMapInputs: true,",
+                "     skipDuplicateMapOutputs: true,",
+                "     errorHandlingOption: 'stopOnFirstError') ~> SaveIntoSqlDb"
+            ]
+        }
+    }
+}
