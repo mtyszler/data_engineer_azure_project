@@ -1,0 +1,32 @@
+{
+    "name": "dbo_NYC_Payroll_EMP_MD",
+    "properties": {
+        "linkedServiceName": {
+            "referenceName": "ADF_linked_SQLdb",
+            "type": "LinkedServiceReference"
+        },
+        "folder": {
+            "name": "sql_db"
+        },
+        "annotations": [],
+        "type": "AzureSqlTable",
+        "schema": [
+            {
+                "name": "EmployeeID",
+                "type": "varchar"
+            },
+            {
+                "name": "LastName",
+                "type": "varchar"
+            },
+            {
+                "name": "FirstName",
+                "type": "varchar"
+            }
+        ],
+        "typeProperties": {
+            "schema": "dbo",
+            "table": "NYC_Payroll_EMP_MD"
+        }
+    }
+}
